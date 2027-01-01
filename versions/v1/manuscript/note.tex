@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Optimal three-action count matrices for Goto and Sano’s all-rebel game on four equal parts of size at least four},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Defective coloring and maximin utility; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Optimal three-action count matrices for Goto and Sano's all-rebel game on four equal parts of size at least four}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Goto and Sano's all-rebel game (arXiv:2612.25267v1, \S4, p.~11),
+the degree bounds of Lo, Treglown and Zhao (6 July 2021,
+arXiv:2107.02370v1, Propositions 4.1 and 5.1) give three-action utility
+$3s-2\lceil3s/4\rceil$ on four equal parts of size $s\ge1$.
+We show that a uniform defect bound below all four part sizes forces two
+pairs of parts and a common action, even for unequal sizes.
+For equal sizes we count the labeled part-by-action matrices meeting any such bound.
+At the optimum for $s\ge4$ the counts are $18$, $90$, $270$ and $648$
+for $s$ congruent to $0,1,2$ and $3$ modulo four, respectively.
+\end{abstract}
+
+\section{From minimum degree to utility}
+Goto and Sano study the fashion game on complete multipartite graphs.
+For $m$ parts and $k$ actions they describe the known cases as follows
+\cite[\S4, p.~11]{GS}.
+\begin{quote}
+\textquotedblleft For the rebel type function, Proposition 3.14 gives a lower bound,
+and the value is known only for $k\ge m$, for complete graphs, for
+cocktail party graphs, and for $K_{s,\ldots,s}$ when $k$ divides $m$
+or $k=2$\textquotedblright.
+\end{quote}
+We consider $m=4$ and $k=3$. For equal parts of size $s\ge4$ we determine
+the action supports and count optimal profiles up to permutations within parts.
+
+In a complete multipartite graph, vertices are adjacent precisely when
+they lie in different parts. A profile assigns one action to each vertex.
+Its count matrix has one row per part and one column per action.
+Each entry counts the vertices in that part taking that action.
+An action's support consists of the parts where its count is positive.
+The defect $b(v)$ counts neighbors taking the action of $v$. A rebel's
+utility is its degree minus $2b(v)$, and the game maximizes the minimum
+utility \cite[pp.~1, 11]{GS}. Thus for four parts of size $s>0$ the
+value is $3s-2D$, where $D$ is the smallest possible maximum defect.
+For unequal parts, a utility target $t$ instead imposes a bound
+$\lfloor(\deg(v)-t)/2\rfloor$ that can vary by part \cite[p.~11]{GS}.
+
+Lo, Treglown and Zhao \cite[\S3, p.~5]{LTZ} denote by $\delta(s,4,3)$
+the largest minimum degree of a three-colorable spanning subgraph of
+$K_{s,s,s,s}$. Keeping exactly the edges between different actions gives
+minimum degree $3s-\max_v b(v)$. Conversely any such subgraph has a proper
+three-coloring and adding all permitted edges between colors can only
+raise degrees. Hence $\delta(s,4,3)=3s-D$, as in Kasugai's matrix
+formulation \cite[Lemma~2.1, pp.~2--3]{K}. In \cite[Propositions 4.1
+and 5.1, pp.~5--7]{LTZ} take $(n,r,t,m)=(s,4,3,2)$. The respective
+ranges $4\le4\le5$ and $3<4<6$ hold, and both bounds give
+$\delta(s,4,3)=3s-\lceil3s/4\rceil$.
+
+Kasugai \cite[Theorem~3.1, p.~3]{K} also gives this value.
+For $m=a=2$ and $t=3$, the remainder $T$ in (3) is zero and the
+quantity $H$ in (4) is $4\lceil3s/4\rceil-3s$. The correction term
+vanishes since $H\ge0$ and, if $H=0$, $s/4$ divides $T$.
+
+When $4\mid s$, Lemma~3.5 and (6) \cite[pp.~6--7]{K} force the
+paired construction of \cite[Proposition~4.1]{LTZ}. Indeed, the mixed
+rows (rows with at least two positive entries) share a common color. Each remaining color occurs in at least two
+rows and (6) becomes $(K-2)3s/4+us/4=0$ for its row count $K$ and
+monochromatic row count $u$. Thus each occupies two mixed rows,
+taking $3s/4$ vertices in each.
+
+\section{Which profiles attain the bound?}
+\begin{theorem}\label{structure}
+Let $K_{n_1,n_2,n_3,n_4}$ be complete four-partite with integer part
+sizes $n_i>d\ge0$, where $d$ is an integer. A three-action profile
+has at most $d$ same-action neighbors at every vertex if and only if
+the parts can be grouped into two pairs with distinct pair actions
+and one common third action as follows. In part $i$ exactly $x_i$ vertices
+take the common action and the rest take the pair action, where
+\[
+ n_i-d\le x_i<n_i,\qquad \sum_{j\ne i}x_j\le d\quad(1\le i\le4).
+\]
+Such a profile exists exactly when the three largest part sizes sum to
+at most $4d$.
+\end{theorem}
+\begin{proof}
+No action can miss three parts. Otherwise these three use at most two
+actions. A monochromatic part would exclude its action from the other
+two, forcing them both to use the remaining action throughout.
+This violates the bound. If all three use both actions, two vertices
+taking different actions in one of them have defects summing to more
+than $2d$ from the other two alone.
+
+Thus every action occurs in at least two parts, ruling out a monochromatic
+part anywhere. A part using all three actions is also impossible. The
+defects of representatives of its three actions sum to the total size
+of the other parts, greater than $3d$. So each part uses exactly two actions.
+
+Among four parts two must use the same pair of actions, say $A,B$.
+If both $A$ and $B$ occur outside these two parts, choose one outside
+vertex of each action. Their defects together count every vertex of the
+two parts, again exceeding $2d$. Hence one action, say $A$, is confined
+to the two parts. The remaining two parts must both use $B,C$, where
+$C$ is the third action. This gives the claimed pairing, with $B$ common.
+
+The defect of a pair-action vertex equals the number taking that action
+in the partner part. The common-action defect in part $i$ is
+$\sum_{j\ne i}x_j$. This proves both directions of the description.
+The smallest possible common counts are $n_i-d$. The largest triple
+sum of these counts is at most $d$ precisely under the stated size
+condition, which also forces $d>0$. Taking all counts at their minima
+then works.
+\end{proof}
+
+\begin{corollary}\label{value}
+For integers $s,d\ge0$, a coloring of $K_{s,s,s,s}$ with three available
+colors and at most $d$ like-colored neighbors per vertex exists exactly
+when $3s\le4d$. For $s>0$ the maximum minimum all-rebel utility with
+three actions is $3s-2\lceil3s/4\rceil$.
+\end{corollary}
+\begin{proof}
+Section~1 gives the result for $s>0$ from Lo, Treglown and Zhao.
+Here is a direct proof. For $d<s$ apply Theorem~\ref{structure}. For $d\ge s$ assign one action
+to two whole parts and one each to the others, including the empty
+case. The least bound is $h=\lceil3s/4\rceil=s-\lfloor s/4\rfloor$.
+For $s>0$ the utility is $3s-2h$, a gain of $2\lfloor s/4\rfloor$
+over the whole-part bound $s$ of Goto and Sano \cite[Proposition~3.14, p.~8]{GS}.
+Two whole parts must share an action, forcing defect at least~$s$.
+\end{proof}
+
+Goto and Sano \cite[Remark~3.15, p.~8]{GS} credit Wang and Lin
+\cite[Theorem~2.6]{WL} for the complete graph ($s=1$).
+Goto and Sano's cocktail party formula \cite[Theorem~3.17(ii), p.~10]{GS} gives utility $2$ when $s=2$.
+
+\begin{corollary}\label{count}
+On a complete four-partite graph with four parts of size $s\ge4$, a count
+matrix records how many vertices in each labeled part take each of three
+labeled actions. For an integer $d$ with $\lceil3s/4\rceil\le d<s$, put $L=4d-3s$.
+The number of matrices for which each vertex has at most $d$ neighbors
+taking its action is
+\[
+ 18\sum_{t=0}^{\lfloor L/3\rfloor}
+ \left[\binom{L-3t+4}{4}-\binom{L-3t}{4}\right],
+ \qquad \binom{a}{4}=0\ \text{for }0\le a<4.
+\]
+When all players are rebels, the numbers of matrices maximizing minimum
+utility are $18$, $90$, $270$ and $648$ for $s$ congruent to $0$, $1$, $2$
+and $3$ modulo four, respectively.
+\end{corollary}
+\begin{proof}
+Write $x_i=s-d+y_i$ in Theorem~\ref{structure}. The $y_i$ are nonnegative
+integers with every triple sum at most $L$. Since $L<d$, these conditions
+already give $x_i<s$. Set $t=\min_i y_i$ and $z_i=y_i-t$. The largest
+triple sum is $3t+\sum_i z_i$, since we may omit a zero of $z$.
+For $R=L-3t\ge0$, the nonnegative vectors $z$ of sum at most $R$
+number $\binom{R+4}{4}$ by adding a slack variable. Subtract the
+$\binom{R}{4}$ strictly positive vectors, counted by removing one from
+each coordinate.
+
+There are three pairings, three choices of common action and two ways to
+assign the other actions to the pairs. Every matrix recovers all three
+choices from its positive entries. This gives the factor $18$.
+At the optimal defect $d=\lceil3s/4\rceil$, $L$ is the remainder of $s$
+modulo four. The sum then gives $1$, $5$, $15$ and $36$, respectively. For $L=0$
+the single vector $y=0$ gives Kasugai's boundary pattern in Section~1.
+\end{proof}
+
+\section{More actions and fractional defect}
+\begin{corollary}
+Let $k\ge3$ and $s\ge1$ be integers. In the complete multipartite graph
+with $2k-2$ parts of size $s$, the least possible maximum number of
+same-action neighbors with $k$ actions is
+$h=s-\lfloor s/(2k-2)\rfloor$. The all-rebel maximin utility is
+$(2k-3)s-2h$.
+\end{corollary}
+\begin{proof}
+In \cite[Propositions 4.1 and 5.1, pp.~5--7]{LTZ} put
+$(n,r,t,m)=(s,2k-2,k,2)$. We have $2(k-1)=r\le2k-1$ and
+$k<r<2k$, so the two bounds coincide at
+$(2k-3)s-\lceil(2k-3)s/(2k-2)\rceil$.
+Completing the edges between different colors as in Section~1 gives
+the ceiling as the defect. Each vertex has degree $(2k-3)s$.
+Kasugai \cite[Theorem~3.1, p.~3]{K} gives the same bound with $m=a=2$,
+$t=k$, $T=0$ and $H=(2k-2)h-(2k-3)s\ge0$. When $H=0$, we have
+$s-h=s/(2k-2)>0$, which divides $T=0$.
+\end{proof}
+
+The same values follow from the saving criterion in
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000077&version=1}{\emph{The all-rebel fashion game with three actions and equal parts}}
+(Palomar, 21 December 2026). Tomasz Hoogendijk directed the project, which builds on the earlier four-part case.
+OpenAI Codex developed the \href{https://github.com/TomaszHoogendijk/palomar-proofs/blob/271324e2a6a9504aea31e4d2aa09df4b786041e6/fashion-game-palomar/Solution.lean\#L17-L22}{Lean proof}
+from an AI-generated mathematical draft. Write $R$ for the parameter in $m+2=k(R+1)$
+and set $R=1$. For an integer saving $1\le b\le s$ (defect at most $s-b$),
+$c=\lceil b/R\rceil=b$ divides $b$, so the criterion becomes
+$kb+(k-2)c=(2k-2)b\le s$. The largest saving, allowing zero,
+is therefore $\lfloor s/(2k-2)\rfloor$. The AI-developed
+\href{https://github.com/alvinhhh/solved-conjectures/blob/b50e770c7bd9f81a824f19176d9d8a40e9b46287/results/fashion-game/PROOF.md\#L153-L177}{Theorem~3}
+in alvinhhh's \emph{Three actions suffice in the presence of a conformist}
+(27 December 2026) gives these values with $r=m=2k-2$ and recovers
+the paired form for four parts when $4\mid s$.
+
+\newpage
+\paragraph{Fractional colorings.}
+Goddard and Xu \cite[Conjecture~2, p.~8]{GX} propose that
+\textquotedblleft The minimum defect in a $k$-coloring of $K^{(m)}_a$ is
+$(\lceil m/k\rceil-1)a$\textquotedblright, with $m$ parts of size $a$.
+A fractional coloring assigns each vertex a probability vector on the
+colors. Its defect is the maximum over vertices of the sum, over all
+neighbors and coordinates, of the minima of the two weights. One minimizes
+this maximum over all assignments \cite[(1), p.~3]{GX}.
+
+In Lean4Human 7DD8, pull request 2 (18 December 2026),
+\href{https://github.com/lean4human/L4H-20261218-211219-7DD8-EqualPartMultipartiteFractionalDefect/blob/6e8e02e3c27ffa971f9058c4faa50952643c0dfa/lean/proofs/proposition/Solution.lean}{McBMcResearch's fractional disproof}
+attains defect $7/4$ on four parts of size two with three colors.
+Building on this example, the
+\href{https://github.com/lean4human/L4H-20261218-211219-7DD8-EqualPartMultipartiteFractionalDefect/pull/2\#issuecomment-7854771347}{Codex analysis (GPT-6) posted by wanghuan-520}
+on 18 December 2026 gives defect $2s^2/(2s+\lfloor s/2\rfloor)<s$
+for $m\ge4$, $s\ge2$ and $m-1$ colors. The following bound uses only
+unit vectors.
+
+\begin{corollary}
+For integers $m,s\ge4$, the complete $m$-partite graph with parts of
+size $s$ admits a fractional coloring with $m-1$ colors and maximum
+defect at most $\lceil3s/4\rceil<s$. Here each vertex has a probability
+vector on the colors and its defect is the sum of coordinatewise minima
+with its neighbors.
+\end{corollary}
+\begin{proof}
+For $m=4$ use Corollary~\ref{value} with the construction of Lo,
+Treglown and Zhao \cite[Proposition~4.1]{LTZ}. For $m\ge5$ use their
+extension \cite[Proposition~4.2 and proof, p.~6]{LTZ} with
+$(n,r,t,m',a)=(s,m,m-1,2,m-2)$. Here $2=m'<a<t$ and the base graph
+has four parts and three colors. Give each additional part a fresh
+color. This adds no same-color neighbors. With unit vectors the fractional
+defect equals the ordinary defect \cite[p.~1]{GX}. This contradicts the predicted $s$ and also gives strict
+inequality in \cite[Proposition~4(b), p.~8]{GX} for the blow-up of
+$K_m$, whose fractional defect with $m-1$ colors is one
+\cite[Proposition~1, p.~5]{GX}.
+\end{proof}
+
+\paragraph{Formal scope.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/c2486bed77d3cf411c743e0a4b0cb3eb5abad0d3/D5/S3/Combinatorics/Graph/Coloring/GotoSanoFourPartThreshold.lean}{\texttt{exact\_threshold\_and\_allRebel\_utility}}
+proves both statements of Corollary~\ref{value}, using actions numbered
+from zero. Its proof uses the single-color bound of Lan and Lin
+\cite[Lemma~2.1, p.~4]{LL}. Theorem~\ref{structure} and Corollaries 3--5
+have written proofs.
+This result was found with trureturing, the authors' AI orchestration system; its Codex agents wrote the proof and the Lean formalization, and the note is deposited only after an independent review passes it.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GX} Wayne Goddard and Honghai Xu,
+\emph{Colorings with Fractional Defect} (2019).
+\href{https://arxiv.org/abs/1702.01442v2}{arXiv:1702.01442v2}.
+\bibitem{GS} Yuki Goto and Yoshio Sano,
+\emph{The fashion game on complete multipartite graphs} (2026).
+\href{https://arxiv.org/abs/2612.25267v1}{arXiv:2612.25267v1}.
+\bibitem{K} Yuuki Kasugai,
+\emph{Chromatic Extremal Thresholds and the Multipartite $K_4$-Free Problem}
+(2026). \href{https://arxiv.org/abs/2609.27503v2}{arXiv:2609.27503v2}.
+\bibitem{LTZ} Allan Lo, Andrew Treglown and Yi Zhao,
+\emph{Complete subgraphs in a multipartite graph} (2021).
+\href{https://arxiv.org/abs/2107.02370v1}{arXiv:2107.02370v1}.
+\bibitem{LL} Jun Lan and Wensong Lin,
+\emph{On $t$-relaxed coloring of complete multi-partite graphs} (2021).
+\href{https://arxiv.org/abs/2106.07398v1}{arXiv:2106.07398v1}.
+\bibitem{WL} Qi Wang and Wensong Lin,
+\emph{Fashion game on graphs with more than two actions},
+Journal of Combinatorial Optimization \textbf{48}, article 36 (2024).
+\href{https://doi.org/10.1007/s10878-024-01225-8}{doi:10.1007/s10878-024-01225-8}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+

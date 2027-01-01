@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 70200,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "7b8c20047e7782f3f3ea2d7d1055bb1c4eef7907c482410f5c0dc1b2d01d4b18",
+      "sha256": "7b8c20047e7782f3f3ea2d7d1055bb1c4eef7907c482410f5c0dc1b2d01d4b18"
+    },
+    "source": {
+      "bytes": 6577,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "0e7db37d5d2676174418062be57a96857ed05827e4d1fec068c2efbd05b1edac",
+      "sha256": "0e7db37d5d2676174418062be57a96857ed05827e4d1fec068c2efbd05b1edac"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For Goto and Sano’s all-rebel game (arXiv:2612.25267v1, §4, p. 11), the degree bounds of Lo, Treglown and Zhao (6 July 2021, arXiv:2107.02370v1, Propositions 4.1 and 5.1) give three-action utility 3s − 2⌈3s/4⌉ on four equal parts of size s ≥ 1. We show that a uniform defect bound below all four part sizes forces two pairs of parts and a common action, even for unequal sizes. For equal sizes we count the labeled part-by-action matrices meeting any such bound. At the optimum for s ≥ 4 the counts are 18, 90, 270 and 648 for s congruent to 0, 1, 2 and 3 modulo four, respectively.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "c2486bed77d3cf411c743e0a4b0cb3eb5abad0d3",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/c2486bed77d3cf411c743e0a4b0cb3eb5abad0d3/D5/S3/Combinatorics/Graph/Coloring/GotoSanoFourPartThreshold.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 70200,
+      "sha256": "7b8c20047e7782f3f3ea2d7d1055bb1c4eef7907c482410f5c0dc1b2d01d4b18",
+      "url": "/api/v1/collected-papers/goto-sano-four-part-all-rebel/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-31T22:44:07.913649457Z",
+    "record": "goto-sano-four-part-all-rebel",
+    "repository_name": "10.5281-zenodo.25852033-optimal-three-action-count-matrices-for-goto-and-sano-s-all-rebel-game-on",
+    "source": {
+      "bytes": 6577,
+      "sha256": "0e7db37d5d2676174418062be57a96857ed05827e4d1fec068c2efbd05b1edac",
+      "url": "/api/v1/collected-papers/goto-sano-four-part-all-rebel/files/source?version=1"
+    },
+    "title": "Optimal three-action count matrices for Goto and Sano’s all-rebel game on four equal parts of size at least four",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-31T22:44:07.913649457Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "goto-sano-four-part-all-rebel"
+  }
+}
